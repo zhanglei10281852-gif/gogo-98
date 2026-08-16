@@ -136,6 +136,9 @@ func (s Spec) Compare(left, right []string) int {
 		index := key.Column - 1
 		result := key.compare(field(left, index), field(right, index))
 		if result != 0 {
+			if key.Reverse {
+				return -result
+			}
 			return result
 		}
 	}
