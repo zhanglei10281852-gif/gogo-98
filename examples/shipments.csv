@@ -1,0 +1,5 @@
+name,region,note
+alpha,north,"holds 120 units, split across two pallets"
+beta,south,"marked ""fragile"" by the depot"
+gamma,north,plain note with no quoting
+delta,east,"trailing comma,"

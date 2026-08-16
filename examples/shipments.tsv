@@ -1,0 +1,7 @@
+name	region	units	version
+alpha	north	120	1.9
+beta	south	35	1.10
+gamma	north	120	1.2
+delta	east	7	2.0
+alpha	north	120	1.9
+epsilon	west	1200	1.9.1

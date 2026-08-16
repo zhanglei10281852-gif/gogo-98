@@ -1,0 +1,3 @@
+A command line tool earns its keep in the awkward cases: a cluster of short flags that ends in one taking a value, a long flag written with an equals sign, and a bare double dash that ends option parsing for good.
+
+Every width here is counted in runes rather than bytes, because a help screen that lines up for ASCII and falls apart for anything else is a help screen that only looks finished.
