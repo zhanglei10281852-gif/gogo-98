@@ -150,25 +150,33 @@ func field(fields []string, index int) string {
 	return fields[index]
 }
 
-// compare applies one key to two values.
+// compare applies one key to two values. The reverse modifier is applied last,
+// so it flips the order this key imposes without touching the others; an equal
+// pair stays equal, which keeps the sort stable.
 func (k Key) compare(left, right string) int {
 	if k.Fold {
 		left = strings.ToLower(left)
 		right = strings.ToLower(right)
 	}
+	var result int
 	switch k.Mode {
 	case ModeNumeric:
-		return compareNumeric(left, right)
+		result = compareNumeric(left, right)
 	case ModeVersion:
-		return compareVersion(left, right)
+		result = compareVersion(left, right)
 	case ModeLength:
 		if difference := len(left) - len(right); difference != 0 {
-			return sign(difference)
+			result = sign(difference)
+		} else {
+			result = strings.Compare(left, right)
 		}
-		return strings.Compare(left, right)
 	default:
-		return strings.Compare(left, right)
+		result = strings.Compare(left, right)
 	}
+	if k.Reverse {
+		result = -result
+	}
+	return result
 }
 
 // compareNumeric orders two values as numbers. A value that is not a number sorts
